@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11A2 - nhóm 6 | Chuyên Đề Sinh Học</title>
+    <style>
+        :root {
+            --primary: #062c43;
+            --primary-dark: #041e2e;
+            --secondary: #0b4f6c;
+            --bg-light: #f5f8fb;
+            --surface: #ffffff;
+            --text-main: #0f2537;
+            --text-muted: #52677a;
+            --border: #dce6ef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header & Dropdown Menu */
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 18px rgba(4, 30, 46, 0.2);
+        }
+
+        .nav-wrap {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-links > li > a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            font-weight: 500;
+            display: block;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links > li > a:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 280px;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 14px 30px rgba(4, 30, 46, 0.22);
+            list-style: none;
+            padding: 8px 0;
+            z-index: 1200;
+        }
+
+        .nav-item:hover .dropdown-menu,
+        .nav-item:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #e6f2f8;
+            color: var(--primary);
+        }
+
+        .class-badge {
+            background-color: var(--primary-dark);
+            color: #e0f2fe;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        /* Hero với nền tế bào sinh học, vùng xanh hình elip cho tiêu đề và hiệu ứng phai dần khi cuộn */
+        .hero {
+            position: relative;
+            color: #fff;
+            padding: 104px 24px 112px;
+            text-align: center;
+            overflow: hidden;
+            background-color: #092635;
+        }
+
+        .cell-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-fade-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(4, 30, 46, 0.35) 0%,
+                rgba(6, 44, 67, 0.62) 62%,
+                rgba(245, 248, 251, 0.92) 92%,
+                var(--bg-light) 100%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            transition: opacity 0.15s linear, transform 0.15s linear;
+        }
+
+        .title-ellipse {
+            display: inline-block;
+            background: radial-gradient(ellipse at center, rgba(11, 79, 108, 0.95) 0%, rgba(6, 44, 67, 0.92) 72%, rgba(4, 30, 46, 0.78) 100%);
+            border: 2px solid rgba(125, 211, 252, 0.45);
+            border-radius: 999px / 50%;
+            padding: 28px 54px;
+            margin-bottom: 22px;
+            box-shadow: 0 14px 36px rgba(4, 30, 46, 0.42), inset 0 0 24px rgba(56, 189, 248, 0.22);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.24;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(6, 44, 67, 0.72);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 999px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-cta-wrap {
+            display: block;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #fff;
+            color: var(--primary);
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Main Sections */
+        main {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 72px 24px 96px;
+            flex: 1;
+        }
+
+        section {
+            margin-bottom: 84px;
+        }
+
+        .section-kicker {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        .horizontal-list {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .row-card {
+            position: relative;
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 16px;
+            padding: 32px 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .row-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary);
+            border-left-color: var(--primary);
+            box-shadow: 0 12px 28px rgba(6, 44, 67, 0.1);
+        }
+
+        /* Virus bám vào thẻ nội dung */
+        .virus-cling {
+            position: absolute;
+            pointer-events: none;
+            z-index: 5;
+            filter: drop-shadow(0 4px 8px rgba(6, 44, 67, 0.2));
+        }
+
+        .virus-top-right {
+            width: 44px;
+            height: 44px;
+            top: -16px;
+            right: 26px;
+            transform: rotate(18deg);
+        }
+
+        .virus-bottom-left {
+            width: 38px;
+            height: 38px;
+            bottom: -14px;
+            left: 58px;
+            transform: rotate(-22deg);
+        }
+
+        .virus-mid-right {
+            width: 42px;
+            height: 42px;
+            top: -15px;
+            right: 140px;
+            transform: rotate(12deg);
+        }
+
+        .virus-bottom-right {
+            width: 36px;
+            height: 36px;
+            bottom: -13px;
+            right: 48px;
+            transform: rotate(28deg);
+        }
+
+        .row-content {
+            flex: 1;
+        }
+
+        .pill {
+            display: inline-block;
+            background-color: #e6f2f8;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .row-card h3 {
+            font-size: 1.32rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .row-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 740px;
+        }
+
+        .row-action {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: #fff;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .row-action:hover {
+            background-color: var(--secondary);
+        }
+
+        /* 5 thành viên có bubble thông tin căn về giữa */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+
+        .member-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05);
+        }
+
+        .avatar-wrap {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        .avatar-fallback {
+            position: absolute;
+            z-index: 1;
+        }
+
+        .member-card h3 {
+            color: var(--primary);
+            font-size: 1.22rem;
+            font-weight: 700;
+        }
+
+        .info-bubble {
+            display: inline-block;
+            margin: 0 auto;
+            max-width: 92%;
+            background-color: #e6f2f8;
+            color: var(--primary);
+            border: 1px solid #c3dceb;
+            border-radius: 22px;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(6, 44, 67, 0.06);
+        }
+
+        /* Footer & Contact */
+        footer {
+            background-color: var(--primary-dark);
+            color: #cbd5e1;
+            padding: 56px 24px 26px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            font-size: 0.92rem;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .footer-bottom {
+            max-width: 1120px;
+            margin: 20px auto 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 720px) {
+            .title-ellipse {
+                border-radius: 28px;
+                padding: 20px 24px;
+            }
+            .row-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 24px;
+            }
+            .row-action {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-wrap">
+            <a href="index.html" class="brand">CHUYÊN ĐỀ SINH HỌC</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li class="nav-item"><a href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a href="#thong-tin">Thông tin</a></li>
+                    <li class="nav-item">
+                        <a href="#noi-dung">Nội dung ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="noi-dung/muc-1-tieu-hoa.html">I. Lây nhiễm qua đường tiêu hóa</a></li>
+                            <li><a href="noi-dung/muc-2-ho-hap.html">II. Lây nhiễm qua đường hô hấp</a></li>
+                            <li><a href="noi-dung/muc-3-duong-mau.html">III. Lây nhiễm qua đường máu</a></li>
+                            <li><a href="noi-dung/muc-4-duong-da.html">IV. Lây nhiễm qua đường da</a></li>
+                            <li><a href="noi-dung/muc-5-bung-phat-dich.html">V. Điều kiện thuận lợi để bệnh dịch bùng phát thành dịch bệnh</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a href="#thanh-vien">Thành viên</a></li>
+                    <li class="nav-item"><a href="#lien-he">Liên hệ</a></li>
+                </ul>
+                <span class="class-badge">11A2 - nhóm 6</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="hero-banner">
+        <!-- Hình nền đại diện sinh học: tế bào & bào quan -->
+        <svg class="cell-bg" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="1440" height="460" fill="#0d3b52"/>
+            <!-- Màng tế bào lớn & các tế bào lân cận -->
+            <ellipse cx="220" cy="230" rx="250" ry="175" fill="#135473" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="3"/>
+            <circle cx="205" cy="220" r="64" fill="#1c7293" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2.5"/>
+            <circle cx="205" cy="220" r="24" fill="#0b3c5d"/>
+            <ellipse cx="110" cy="145" rx="28" ry="13" transform="rotate(-20 110 145)" fill="#2a9d8f" fill-opacity="0.55"/>
+            <ellipse cx="320" cy="300" rx="32" ry="14" transform="rotate(24 320 300)" fill="#2a9d8f" fill-opacity="0.5"/>
+            <circle cx="135" cy="305" r="9" fill="#38bdf8" fill-opacity="0.45"/>
+            <circle cx="295" cy="140" r="11" fill="#38bdf8" fill-opacity="0.4"/>
+
+            <ellipse cx="1220" cy="235" rx="260" ry="180" fill="#135473" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="3"/>
+            <circle cx="1235" cy="235" r="68" fill="#1c7293" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="2.5"/>
+            <circle cx="1235" cy="235" r="25" fill="#0b3c5d"/>
+            <ellipse cx="1115" cy="155" rx="30" ry="13" transform="rotate(18 1115 155)" fill="#2a9d8f" fill-opacity="0.55"/>
+            <ellipse cx="1335" cy="315" rx="28" ry="12" transform="rotate(-25 1335 315)" fill="#2a9d8f" fill-opacity="0.5"/>
+            <circle cx="1125" cy="310" r="10" fill="#38bdf8" fill-opacity="0.45"/>
+            <circle cx="1320" cy="145" r="9" fill="#38bdf8" fill-opacity="0.4"/>
+
+            <!-- Tế bào nhỏ xung quanh -->
+            <circle cx="540" cy="85" r="52" fill="#165b7a" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="2"/>
+            <circle cx="540" cy="85" r="18" fill="#0c3d57"/>
+            <circle cx="920" cy="380" r="58" fill="#165b7a" stroke="#7dd3fc" stroke-opacity="0.25" stroke-width="2"/>
+            <circle cx="920" cy="380" r="20" fill="#0c3d57"/>
+        </svg>
+
+        <!-- Lớp chuyển sắc làm màu khu vực phai dần khi lướt xuống phần tiếp theo -->
+        <div class="hero-fade-overlay" id="hero-fade"></div>
+
+        <div class="hero-inner" id="hero-content">
+            <div class="title-ellipse">
+                <h1>Các Con Đường Lây Nhiễm &amp; Sự Bùng Phát Bệnh Dịch</h1>
+            </div>
+            <p>1 tỷ năm kinh nghiệm</p>
+            <div class="hero-cta-wrap">
+                <a href="#thong-tin" class="btn-primary">các con đường lây nhiễm</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="thong-tin">
+            <div class="section-kicker">Thông tin chuyên đề</div>
+            <h2 class="section-title" id="noi-dung">Thông Tin 5 Mục Nội Dung</h2>
+            <p class="section-subtitle">Mỗi mục thông tin nằm trên một hàng ngang riêng biệt để dễ theo dõi và mở trang chi tiết.</p>
+
+            <div class="horizontal-list">
+                <article class="row-card">
+                    <!-- Virus bám góc trên phải -->
+                    <svg class="virus-cling virus-top-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="4" x2="32" y2="14" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3" fill="#e11d48"/>
+                        <line x1="32" y1="50" x2="32" y2="60" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="60" r="3" fill="#e11d48"/>
+                        <line x1="4" y1="32" x2="14" y2="32" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="32" r="3" fill="#e11d48"/>
+                        <line x1="50" y1="32" x2="60" y2="32" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="#e11d48"/>
+                        <line x1="12" y1="12" x2="19" y2="19" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="#e11d48"/>
+                        <line x1="45" y1="45" x2="52" y2="52" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="53" r="3" fill="#e11d48"/>
+                        <line x1="52" y1="12" x2="45" y2="19" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="11" r="3" fill="#e11d48"/>
+                        <line x1="19" y1="45" x2="12" y2="52" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="53" r="3" fill="#e11d48"/>
+                        <circle cx="32" cy="32" r="15" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+                        <circle cx="27" cy="28" r="3" fill="#ffe4e6"/><circle cx="37" cy="35" r="2.5" fill="#ffe4e6"/>
+                    </svg>
+                    <div class="row-content">
+                        <span class="pill">Mục I</span>
+                        <h3>Lây nhiễm qua đường tiêu hóa</h3>
+                        <p>Khái niệm, nguyên nhân (vi rút, vi khuẩn, ký sinh trùng, nấm) và phương thức lây truyền qua thực phẩm, nước uống, bàn tay hoặc dụng cụ nhiễm bẩn.</p>
+                    </div>
+                    <a href="noi-dung/muc-1-tieu-hoa.html" class="row-action">Mở trang Mục I →</a>
+                </article>
+
+                <article class="row-card">
+                    <!-- Virus bám cạnh dưới trái -->
+                    <svg class="virus-cling virus-bottom-left" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="4" x2="32" y2="14" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3" fill="#0284c7"/>
+                        <line x1="32" y1="50" x2="32" y2="60" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="60" r="3" fill="#0284c7"/>
+                        <line x1="4" y1="32" x2="14" y2="32" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="32" r="3" fill="#0284c7"/>
+                        <line x1="50" y1="32" x2="60" y2="32" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="#0284c7"/>
+                        <line x1="12" y1="12" x2="19" y2="19" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="#0284c7"/>
+                        <line x1="45" y1="45" x2="52" y2="52" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="53" r="3" fill="#0284c7"/>
+                        <line x1="52" y1="12" x2="45" y2="19" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="11" r="3" fill="#0284c7"/>
+                        <line x1="19" y1="45" x2="12" y2="52" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="53" r="3" fill="#0284c7"/>
+                        <circle cx="32" cy="32" r="15" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+                        <circle cx="27" cy="28" r="3" fill="#e0f2fe"/><circle cx="37" cy="35" r="2.5" fill="#e0f2fe"/>
+                    </svg>
+                    <div class="row-content">
+                        <span class="pill">Mục II</span>
+                        <h3>Lây nhiễm qua đường hô hấp</h3>
+                        <p>Tác nhân sinh học (virus, vi khuẩn, nấm), cơ chế phát tán qua giọt bắn, khí dung và bề mặt, cùng yếu tố môi trường, vật chủ và hành vi.</p>
+                    </div>
+                    <a href="noi-dung/muc-2-ho-hap.html" class="row-action">Mở trang Mục II →</a>
+                </article>
+
+                <article class="row-card">
+                    <!-- Virus bám cạnh trên -->
+                    <svg class="virus-cling virus-mid-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="4" x2="32" y2="14" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3" fill="#dc2626"/>
+                        <line x1="32" y1="50" x2="32" y2="60" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="60" r="3" fill="#dc2626"/>
+                        <line x1="4" y1="32" x2="14" y2="32" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="32" r="3" fill="#dc2626"/>
+                        <line x1="50" y1="32" x2="60" y2="32" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="#dc2626"/>
+                        <line x1="12" y1="12" x2="19" y2="19" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="#dc2626"/>
+                        <line x1="45" y1="45" x2="52" y2="52" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="53" r="3" fill="#dc2626"/>
+                        <circle cx="32" cy="32" r="15" fill="#f87171" stroke="#b91c1c" stroke-width="2.5"/>
+                        <circle cx="28" cy="28" r="3" fill="#fee2e2"/><circle cx="37" cy="35" r="2.5" fill="#fee2e2"/>
+                    </svg>
+                    <div class="row-content">
+                        <span class="pill">Mục III</span>
+                        <h3>Lây nhiễm qua đường máu</h3>
+                        <p>Lây truyền qua máu và dịch cơ thể qua vết thương hở, truyền máu, dụng cụ không vô trùng, côn trùng trung gian và từ mẹ sang thai nhi.</p>
+                    </div>
+                    <a href="noi-dung/muc-3-duong-mau.html" class="row-action">Mở trang Mục III →</a>
+                </article>
+
+                <article class="row-card">
+                    <!-- Virus bám góc dưới phải -->
+                    <svg class="virus-cling virus-bottom-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="4" x2="32" y2="14" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3" fill="#0d9488"/>
+                        <line x1="32" y1="50" x2="32" y2="60" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="60" r="3" fill="#0d9488"/>
+                        <line x1="4" y1="32" x2="14" y2="32" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="32" r="3" fill="#0d9488"/>
+                        <line x1="50" y1="32" x2="60" y2="32" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="#0d9488"/>
+                        <line x1="12" y1="12" x2="19" y2="19" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="#0d9488"/>
+                        <line x1="45" y1="45" x2="52" y2="52" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="53" r="3" fill="#0d9488"/>
+                        <circle cx="32" cy="32" r="15" fill="#2dd4bf" stroke="#0f766e" stroke-width="2.5"/>
+                        <circle cx="28" cy="28" r="3" fill="#ccfbf1"/><circle cx="37" cy="35" r="2.5" fill="#ccfbf1"/>
+                    </svg>
+                    <div class="row-content">
+                        <span class="pill">Mục IV</span>
+                        <h3>Lây nhiễm qua đường da</h3>
+                        <p>Mầm bệnh xâm nhập khi da bị tổn thương hoặc tiếp xúc trực tiếp nguồn bệnh, phân biệt với đường máu và ví dụ thực tế.</p>
+                    </div>
+                    <a href="noi-dung/muc-4-duong-da.html" class="row-action">Mở trang Mục IV →</a>
+                </article>
+
+                <article class="row-card">
+                    <!-- Virus bám góc trên phải -->
+                    <svg class="virus-cling virus-top-right" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="4" x2="32" y2="14" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3" fill="#7c3aed"/>
+                        <line x1="32" y1="50" x2="32" y2="60" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="60" r="3" fill="#7c3aed"/>
+                        <line x1="4" y1="32" x2="14" y2="32" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="32" r="3" fill="#7c3aed"/>
+                        <line x1="50" y1="32" x2="60" y2="32" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="#7c3aed"/>
+                        <line x1="12" y1="12" x2="19" y2="19" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="11" r="3" fill="#7c3aed"/>
+                        <line x1="45" y1="45" x2="52" y2="52" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="53" r="3" fill="#7c3aed"/>
+                        <circle cx="32" cy="32" r="15" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/>
+                        <circle cx="28" cy="28" r="3" fill="#ede9fe"/><circle cx="37" cy="35" r="2.5" fill="#ede9fe"/>
+                    </svg>
+                    <div class="row-content">
+                        <span class="pill">Mục V</span>
+                        <h3>Điều kiện thuận lợi để bệnh dịch bùng phát thành dịch bệnh</h3>
+                        <p>Khí hậu và thời tiết, vệ sinh môi trường - an toàn thực phẩm, mật độ dân cư và giao lưu đi lại, điều kiện kinh tế - y tế, nhận thức cộng đồng và miễn dịch.</p>
+                    </div>
+                    <a href="noi-dung/muc-5-bung-phat-dich.html" class="row-action">Mở trang Mục V →</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="thanh-vien">
+            <div class="section-kicker">11A2 - nhóm 6</div>
+            <h2 class="section-title">Thành Viên</h2>
+            <p class="section-subtitle">Thông tin phân công của 5 thành viên trong nhóm.</p>
+
+            <div class="members-grid">
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="bui-thu-giang.jpg" alt="Profile Bùi Thu Giang" onerror="this.style.display='none'">
+                        <span class="avatar-fallback">BTG</span>
+                    </div>
+                    <h3>Bùi Thu Giang</h3>
+                    <div class="info-bubble">Thuyết trình + Thông tin • Mục I (Lây nhiễm qua đường tiêu hóa)</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="tran-thanh-hoai.jpg" alt="Profile Trần Thanh Hoài" onerror="this.style.display='none'">
+                        <span class="avatar-fallback">TTH</span>
+                    </div>
+                    <h3>Trần Thanh Hoài</h3>
+                    <div class="info-bubble">Thông tin + Thiết kế web • Mục III (Lây nhiễm qua đường máu) &amp; Hỗ trợ chỉnh sửa web</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="phi-minh-vuong.jpg" alt="Profile Phí Minh Vương" onerror="this.style.display='none'">
+                        <span class="avatar-fallback">PMV</span>
+                    </div>
+                    <h3>Phí Minh Vương</h3>
+                    <div class="info-bubble">Thuyết trình + Thông tin • Mục II (Lây nhiễm qua đường hô hấp)</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="tran-viet-hoang.jpg" alt="Profile Trần Việt Hoàng" onerror="this.style.display='none'">
+                        <span class="avatar-fallback">TVH</span>
+                    </div>
+                    <h3>Trần Việt Hoàng</h3>
+                    <div class="info-bubble">Thiết kế website • Tạo, chỉnh sửa bố cục web &amp; ghi bằng chứng cập nhật web</div>
+                </article>
+
+                <article class="member-card">
+                    <div class="avatar-wrap">
+                        <img src="nguyen-thanh-ha.jpg" alt="Profile Nguyễn Thanh Hà" onerror="this.style.display='none'">
+                        <span class="avatar-fallback">NTH</span>
+                    </div>
+                    <h3>Nguyễn Thanh Hà</h3>
+                    <div class="info-bubble">Thông tin + Theo dõi tiến trình • Mục IV, Mục V &amp; bằng chứng thảo luận</div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="lien-he">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <div class="contact-box">
+                    <p><strong>Địa chỉ:</strong> Trường THPT Trần Phú - Hoàn Kiếm</p>
+                    <p><strong>Zalo:</strong> 0967141038</p>
+                    <p><strong>Nhóm:</strong> 11A2 - nhóm 6</p>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Credits</h4>
+                <ul>
+                    <li><strong>Thành viên:</strong> Bùi Thu Giang, Trần Thanh Hoài, Phí Minh Vương, Trần Việt Hoàng, Nguyễn Thanh Hà</li>
+                    <li><strong>Thiết kế web:</strong> Trần Việt Hoàng</li>
+                    <li><strong>Nội dung &amp; Thuyết trình:</strong> 11A2 - nhóm 6</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Nguồn tư liệu &amp; hình ảnh</h4>
+                <ul>
+                    <li>Bệnh viện Đa khoa Quốc tế Thu Cúc</li>
+                    <li>Phòng khám Đa khoa Thái Thịnh</li>
+                    <li>Mayo Clinic, HMD Healthcare, Medindia</li>
+                    <li>Hệ thống nhà thuốc Pharmacity</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 11A2 - nhóm 6 • Trường THPT Trần Phú - Hoàn Kiếm
+        </div>
+    </footer>
+
+    <script>
+        const heroBanner = document.getElementById('hero-banner');
+        const heroContent = document.getElementById('hero-content');
+        const heroFade = document.getElementById('hero-fade');
+
+        function updateHeroFadeOnScroll() {
+            if (!heroBanner || !heroContent || !heroFade) return;
+            const rect = heroBanner.getBoundingClientRect();
+            const height = heroBanner.offsetHeight || 1;
+            const progress = Math.min(Math.max(-rect.top / (height * 0.75), 0), 1);
+
+            heroContent.style.opacity = (1 - progress).toFixed(3);
+            heroContent.style.transform = `translateY(${(progress * 24).toFixed(1)}px)`;
+            heroFade.style.opacity = Math.min(0.45 + progress * 0.55, 1).toFixed(3);
+        }
+
+        window.addEventListener('scroll', updateHeroFadeOnScroll, { passive: true });
+        updateHeroFadeOnScroll();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mục II: Lây nhiễm qua đường hô hấp | 11A2 - nhóm 6</title>
+    <style>
+        :root { --primary: #062c43; --primary-dark: #041e2e; --secondary: #0b4f6c; --bg-light: #f5f8fb; --surface: #ffffff; --text-main: #0f2537; --text-muted: #52677a; --border: #dce6ef; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.7; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: var(--primary); color: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 18px rgba(4, 30, 46, 0.18); }
+        .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+        .nav-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .nav-links { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-links a { color: rgba(255,255,255,0.88); text-decoration: none; padding: 7px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { background-color: rgba(255,255,255,0.16); color: #fff; }
+        .class-badge { background-color: var(--primary-dark); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.22); padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; }
+        main { max-width: 960px; width: 100%; margin: 36px auto; padding: 36px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 6px 24px rgba(6, 44, 67, 0.05); flex: 1; }
+        .pill { display: inline-block; background: #e6f2f8; color: var(--primary); padding: 5px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; margin-bottom: 10px; }
+        h1 { color: var(--primary); font-size: 1.9rem; font-weight: 800; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--bg-light); }
+        h2 { color: var(--primary); font-size: 1.35rem; margin: 26px 0 12px; padding-left: 12px; border-left: 4px solid var(--secondary); }
+        p { margin-bottom: 14px; text-align: justify; }
+        ul.list { margin: 10px 0 18px 24px; }
+        ul.list li { margin-bottom: 10px; }
+        .img-box { text-align: center; margin: 24px 0; background: var(--bg-light); padding: 16px; border-radius: 12px; border: 1px solid var(--border); }
+        .img-box svg { max-width: 100%; height: auto; border-radius: 8px; background: #fff; }
+        .img-caption { font-size: 0.84rem; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+        .nav-btns { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+        .btn { background: var(--primary); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem; }
+        .btn:hover { background: var(--secondary); }
+        footer { background-color: var(--primary-dark); color: #cbd5e1; padding: 26px 24px; text-align: center; font-size: 0.9rem; margin-top: auto; }
+        footer p { margin-bottom: 6px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a href="../index.html" class="brand">CHUYÊN ĐỀ SINH HỌC</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li><a href="muc-1-tieu-hoa.html">Mục I</a></li>
+                    <li><a href="muc-2-ho-hap.html" class="active">Mục II</a></li>
+                    <li><a href="muc-3-duong-mau.html">Mục III</a></li>
+                    <li><a href="muc-4-duong-da.html">Mục IV</a></li>
+                    <li><a href="muc-5-bung-phat-dich.html">Mục V</a></li>
+                </ul>
+                <span class="class-badge">11A2 - nhóm 6</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <span class="pill">Mục II</span>
+        <h1>Lây nhiễm qua đường hô hấp</h1>
+
+        <h2>1. Tác nhân sinh học gây bệnh (What causes the infection)</h2>
+        <ul class="list">
+            <li><strong>Virus:</strong> Phổ biến nhất trong các đợt dịch hô hấp cấp tính, lây lan nhanh và dễ biến đổi kháng nguyên — ví dụ như virus cúm (Influenza), SARS-CoV-2, RSV (virus hợp bào hô hấp), Adenovirus, Rhinovirus.</li>
+            <li><strong>Vi khuẩn:</strong> Có thể gây bệnh đơn lẻ hoặc bội nhiễm sau nhiễm virus — ví dụ như Mycobacterium tuberculosis (lao phổi), Streptococcus pneumoniae (phế cầu), Bordetella pertussis (ho gà), Neisseria meningitidis (não mô cầu), Mycoplasma pneumoniae.</li>
+            <li><strong>Nấm và tác nhân cơ hội:</strong> Ít gây dịch rộng ở cộng đồng khỏe mạnh hơn nhưng đáng kể ở môi trường ẩm mốc hoặc người suy giảm miễn dịch (ví dụ: bào tử nấm Aspergillus, Histoplasma).</li>
+        </ul>
+
+        <h2>2. Cơ chế phát tán và đường xâm nhập (How it spreads &amp; enters)</h2>
+        <p>Khi người nhiễm bệnh thở, nói chuyện, hát, ho hoặc hắt hơi, dịch tiết đường hô hấp được giải phóng thành các hạt mang mầm bệnh với kích thước và hành vi vật lý khác nhau:</p>
+        <ul class="list">
+            <li><strong>Giọt bắn (Droplets):</strong> Thường có kích thước lớn hơn (thường quy ước khoảng 5–10 µm trở lên). Do trọng lực, chúng rơi xuống nhanh trong phạm vi gần (thường khoảng 1–2 m, tùy luồng khí và lực ho/hắt hơi) và bám lên niêm mạc mắt, mũi, miệng người đối diện hoặc rơi xuống bề mặt xung quanh.</li>
+            <li><strong>Khí dung / hạt nhân giọt (Aerosols / Droplet nuclei):</strong> Các hạt mịn hơn (thường nhỏ hơn 5 µm, hoặc phần lõi khô còn lại sau khi giọt nhỏ bốc hơi nước). Chúng có thể lơ lửng trong không khí lâu hơn (từ vài phút đến hàng giờ tùy môi trường) và di chuyển xa hơn theo luồng gió/dòng đối lưu, dễ đi sâu xuống đường hô hấp dưới nếu hít phải.</li>
+            <li><strong>Lây truyền gián tiếp qua bề mặt (Fomites):</strong> Giọt bắn rơi lên tay nắm cửa, bàn ghế, điện thoại, khăn giấy... Người lành chạm tay vào bề mặt nhiễm khuẩn rồi đưa tay lên mắt, mũi hoặc miệng — một đường vào rất hay bị bỏ qua.</li>
+        </ul>
+
+        <h2>3. Yếu tố môi trường và không gian (Environmental drivers)</h2>
+        <p>Cùng một lượng mầm bệnh, nguy cơ bùng phát dịch tăng mạnh khi hội tụ các điều kiện vật lý sau:</p>
+        <ul class="list">
+            <li><strong>Không gian kín, thông khí kém:</strong> Phòng kín, lớp học/văn phòng/phương tiện đông người không có trao đổi khí tươi làm nồng độ hạt khí dung tích tụ, kéo dài thời gian tồn tại lơ lửng của mầm bệnh.</li>
+            <li><strong>Nhiệt độ và độ ẩm không khí:</strong> Thời tiết lạnh, hanh khô hoặc độ ẩm biến động bất thường làm khô/tổn thương lớp chất nhầy bảo vệ niêm mạc mũi họng, đồng thời ảnh hưởng đến độ ổn định của một số virus đường hô hấp (như cúm).</li>
+            <li><strong>Mật độ tiếp xúc cao và thời gian phơi nhiễm kéo dài:</strong> Ở gần người nhiễm trong không gian hẹp càng lâu thì tổng liều tác nhân hít vào càng lớn.</li>
+        </ul>
+
+        <h2>4. Yếu tố vật chủ và hành vi (Host &amp; behavioral factors)</h2>
+        <ul class="list">
+            <li><strong>Tình trạng miễn dịch:</strong> Người chưa tiêm chủng, miễn dịch suy giảm theo thời gian, trẻ nhỏ, người cao tuổi hoặc người có bệnh nền (hen, COPD, tim mạch, tiểu đường...) dễ nhiễm và dễ diễn tiến nặng hơn.</li>
+            <li><strong>Hành vi dự phòng cá nhân:</strong> Không đeo khẩu trang ở nơi đông người/không gian kín, che miệng sai cách khi ho/hắt hơi (dùng lòng bàn tay rồi chạm đồ vật thay vì khuỷu tay hoặc khăn giấy), ít rửa tay, hoặc vẫn đi học/đi làm khi có triệu chứng hô hấp.</li>
+        </ul>
+
+        <div class="img-box">
+            <svg viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg">
+                <rect width="880" height="460" rx="12" fill="#ffffff"/>
+
+                <!-- Hình người mặt nghiêng & phổi -->
+                <path d="M430,42 C475,42 505,72 505,112 C505,124 514,132 518,142 C520,148 512,152 506,154 L506,174 C506,184 496,190 484,192 L484,225 L540,248 C578,264 600,296 604,342 L608,450 L292,450 L296,342 C300,296 322,264 360,248 L416,225 L416,192" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+
+                <!-- Khoang mũi & hầu họng -->
+                <path d="M462,78 C482,78 496,90 496,106 C496,118 484,125 468,125 L468,228" fill="#fff7ed" stroke="#1e293b" stroke-width="2.4"/>
+
+                <!-- Khí quản -->
+                <rect x="444" y="220" width="26" height="92" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="2.6"/>
+                <line x1="446" y1="234" x2="468" y2="234" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="446" y1="246" x2="468" y2="246" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="446" y1="258" x2="468" y2="258" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="446" y1="270" x2="468" y2="270" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="446" y1="282" x2="468" y2="282" stroke="#64748b" stroke-width="1.8"/>
+                <line x1="446" y1="294" x2="468" y2="294" stroke="#64748b" stroke-width="1.8"/>
+
+                <!-- Phổi trái & phổi phải -->
+                <path d="M444,306 C416,304 378,318 370,356 C364,386 372,418 398,424 C422,428 438,412 444,392 Z" fill="#fef2f2" stroke="#1e293b" stroke-width="2.6"/>
+                <path d="M470,306 C498,304 536,318 544,356 C550,386 542,418 516,424 C492,428 476,412 470,392 Z" fill="#fef2f2" stroke="#1e293b" stroke-width="2.6"/>
+
+                <!-- Nhánh phế quản & tiểu phế quản -->
+                <path d="M444,312 L414,344 L392,368 M414,344 L424,376 M392,368 L382,390" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M470,312 L500,344 L522,368 M500,344 L490,376 M522,368 L532,390" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Hạt phấn hoa ở mũi -->
+                <circle cx="476" cy="94" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                <circle cx="486" cy="100" r="4.5" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                <circle cx="474" cy="108" r="4" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                <circle cx="484" cy="112" r="3.8" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+
+                <!-- Hạt vi khuẩn ở khí quản -->
+                <rect x="450" y="238" width="11" height="5" rx="2.5" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+                <rect x="453" y="262" width="11" height="5" rx="2.5" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+                <rect x="449" y="286" width="11" height="5" rx="2.5" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+
+                <!-- Bào tử nấm ở tiểu phế quản -->
+                <circle cx="408" cy="356" r="3.5" fill="#3b82f6"/>
+                <circle cx="422" cy="368" r="3.5" fill="#3b82f6"/>
+                <circle cx="506" cy="356" r="3.5" fill="#3b82f6"/>
+                <circle cx="494" cy="372" r="3.5" fill="#3b82f6"/>
+
+                <!-- Virus ở phế nang -->
+                <circle cx="394" cy="396" r="3" fill="#ef4444"/>
+                <circle cx="406" cy="404" r="3" fill="#ef4444"/>
+                <circle cx="418" cy="398" r="3" fill="#ef4444"/>
+                <circle cx="498" cy="396" r="3" fill="#ef4444"/>
+                <circle cx="512" cy="404" r="3" fill="#ef4444"/>
+                <circle cx="524" cy="394" r="3" fill="#ef4444"/>
+
+                <!-- Nhãn bên trái (Tiếng Việt) -->
+                <text x="265" y="76" text-anchor="end" font-size="18" font-weight="700" fill="#0f172a">Phấn hoa</text>
+                <text x="265" y="100" text-anchor="end" font-size="15" fill="#334155">Va chạm quán tính</text>
+                <path d="M278,84 C350,84 410,96 466,100" fill="none" stroke="#eab308" stroke-width="4.5" stroke-linecap="round"/>
+                <polygon points="468,100 456,94 456,106" fill="#eab308"/>
+
+                <text x="265" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#0f172a">Vi khuẩn</text>
+                <text x="265" y="198" text-anchor="end" font-size="15" font-weight="600" fill="#1e293b">Khí quản</text>
+                <text x="265" y="220" text-anchor="end" font-size="15" fill="#334155">Va chạm quán tính</text>
+                <path d="M278,188 C345,188 395,220 444,248" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
+                <polygon points="446,249 434,246 439,237" fill="#22c55e"/>
+
+                <text x="265" y="294" text-anchor="end" font-size="18" font-weight="700" fill="#0f172a">Bào tử nấm</text>
+                <text x="265" y="316" text-anchor="end" font-size="15" font-weight="600" fill="#1e293b">Tiểu phế quản</text>
+                <text x="265" y="338" text-anchor="end" font-size="15" fill="#334155">Lắng đọng do trọng lực</text>
+                <path d="M278,306 C320,306 360,334 396,356" fill="none" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round"/>
+                <polygon points="398,357 386,355 391,346" fill="#3b82f6"/>
+
+                <text x="265" y="394" text-anchor="end" font-size="18" font-weight="700" fill="#0f172a">Virus</text>
+                <text x="265" y="416" text-anchor="end" font-size="15" font-weight="600" fill="#1e293b">Phế nang</text>
+                <text x="265" y="438" text-anchor="end" font-size="15" fill="#334155">Khuếch tán Brown</text>
+                <path d="M278,404 C315,404 352,402 388,399" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+                <polygon points="390,399 378,394 379,405" fill="#ef4444"/>
+            </svg>
+            <div class="img-caption">Nguồn ảnh: Gemini AI-generated</div>
+        </div>
+
+        <div class="nav-btns">
+            <a href="muc-1-tieu-hoa.html" class="btn">← Mục I</a>
+            <a href="muc-3-duong-mau.html" class="btn">Mục III →</a>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Trường THPT Trần Phú - Hoàn Kiếm</strong> • Zalo: <strong>0967141038</strong></p>
+        <p>© 2026 11A2 - nhóm 6</p>
+    </footer>
+</body>
+</html>
